@@ -15,7 +15,7 @@ class BaseView:
                 ft.NavigationDrawerDestination(icon=ft.Icons.INVENTORY, label="Produtos"),
                 ft.NavigationDrawerDestination(icon=ft.Icons.LOCAL_SHIPPING, label="Fornecedores"),
                 ft.NavigationDrawerDestination(icon=ft.Icons.COMPARE_ARROWS, label="Entrada/Saída"),
-                ft.NavigationDrawerDestination(icon=ft.Icons.SHOPPING_CART, label="Compras e Vendas"),
+                ft.NavigationDrawerDestination(icon=ft.Icons.SHOPPING_CART, label="Vendas"),
                 ft.NavigationDrawerDestination(icon=ft.Icons.LOGOUT, label="Sair"),
             ]
         )
