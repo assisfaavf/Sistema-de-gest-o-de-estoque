@@ -44,4 +44,29 @@ def create_table():
           )
     """)
 
+    #Criando tabela de transações
+    cursor.execute("""
+      CREATE TABLE IF NOT EXISTS transactions (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          type TEXT NOT NULL,
+          date TEXT NOT NULL,
+          payment_method TEXT NOT NULL,
+          entity TEXT NOT NULL,
+          total_amount REAL NOT NULL
+      )
+    """)
+
+    #Criando tabela de itens da transação
+    cursor.execute("""
+      CREATE TABLE IF NOT EXISTS transaction_items (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          transaction_id INTEGER NOT NULL,
+          product_id INTEGER NOT NULL,
+          quantity INTEGER NOT NULL,
+          unit_price REAL NOT NULL,
+          FOREIGN KEY(transaction_id) REFERENCES transactions(id),
+          FOREIGN KEY(product_id) REFERENCES produtos(id)
+      )
+    """)
+
     conn.commit()
